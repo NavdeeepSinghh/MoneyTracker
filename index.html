@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Money Tracker</h1>
+    <p id="month"></p>
+  </header>
+
+  <!-- Setup Monthly Plan -->
+  <section class="card">
+    <h3>Setup Monthly Plan</h3>
+    <input type="number" id="budgetInput" placeholder="Monthly Budget ₹">
+    <input type="number" id="targetInput" placeholder="Savings Target ₹">
+    <button class="btn" onclick="saveBudget()">Save Plan</button>
+  </section>
+
+  <!-- Budget Overview -->
+  <section class="card primary">
+    <h3>Monthly Budget</h3>
+    <h2 id="budgetAmount">₹0</h2>
+
+    <div class="progress-bar">
+      <div class="progress"></div>
+    </div>
+
+    <p>Spent: <span id="spent">₹0</span></p>
+    <p>Remaining: <span id="remaining">₹0</span></p>
+  </section>
+
+  <!-- Savings -->
+  <section class="card">
+    <h3>Savings Target</h3>
+    <h2 id="target">₹0</h2>
+    <p id="status"></p>
+  </section>
+
+  <!-- Add Expense -->
+  <section class="card">
+    <h3>Add Expense</h3>
+    <input type="number" id="amount" placeholder="Amount ₹">
+    <select id="category">
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Rent</option>
+      <option>Entertainment</option>
+      <option>Other</option>
+    </select>
+    <input type="text" id="note" placeholder="Note (optional)">
+    <button class="btn" onclick="addExpense()">Add Expense</button>
+  </section>
+
+  <!-- Expense History -->
+  <section class="card">
+    <h3>Expense History</h3>
+    <div id="expenseList"></div>
+  </section>
+
+  <!-- Export -->
+  <section class="card">
+    <button class="btn" onclick="exportData()">Export Backup</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
